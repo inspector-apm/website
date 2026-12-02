@@ -77,12 +77,26 @@ const ogImageUrl = new URL(image ?? '/images/logo-square-flat.png', Astro.site)
     )}
 
     {import.meta.env.PROD && (
-      <script
-        is:inline
-        defer
-        src="https://cloud.umami.is/script.js"
-        data-website-id="76cf805e-793d-4709-bbaf-e7f3d853e076"
-      ></script>
+      <>
+        <script
+          is:inline
+          async
+          src="https://plausible-production-2301b020.up.railway.app/js/pa-Gguephn8EduCfrcEVDhi8.js"
+        ></script>
+        <script is:inline>
+          ((window.plausible =
+            window.plausible ||
+            function () {
+              (plausible.q = plausible.q || []).push(arguments);
+            }),
+            (plausible.init =
+              plausible.init ||
+              function (i) {
+                plausible.o = i || {};
+              }));
+          plausible.init();
+        </script>
+      </>
     )}
   </head>
   <body>
